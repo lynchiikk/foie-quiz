@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Конституция или Ибрагимов?</title>
+<meta name="claude:search" content="Интерактивная викторина к докладу по правоведению о конституционных основах построения федеральных органов исполнительной власти. Каждый участник со своего телефона читает утверждение и нажимает кнопку, решая, действует ли оно уже по Конституции РФ или это только предложение автора диссертации; верный ответ подсвечивается с пояснением и ссылкой на статью. В конце показывается счёт. Похоже на мобильный квиз для аудитории в сине-белом академическом стиле.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: академичный, ясный — как у презентации группы БИ-101
+   IDEA: экзаменационный билет: норма права против научного предложения
+   PICTURE: крупное утверждение-«статья» и две большие кнопки-вердикта
+   COLOUR+TYPE: синий МГУ #275296, тёмно-синий, белое поле; Inter 800/400
+   LAYOUT: шапка с прогрессом, сцена по центру, управление внизу */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fa,#101a2e);--card:light-dark(#fff,#18243d);--card2:light-dark(#eef2f8,#1f2d4a);
+--ink:light-dark(#1e335e,#eef2fa);--tx:light-dark(#3a4558,#c9d3e6);--mu:light-dark(#6a7690,#8d9ab4);
+--line:light-dark(#dce3ef,#2b3a5a);--blue:light-dark(#275296,#6f9be6);--navy:light-dark(#1e335e,#0b1426);
+--prop:light-dark(#b4480f,#f0955a);--ok:light-dark(#178a55,#4fd18f);--okbg:light-dark(#e3f5ec,rgba(79,209,143,.14));
+--bad:light-dark(#cf2e2e,#ff6b6b);--badbg:light-dark(#fbe7e7,rgba(255,107,107,.14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);background:var(--bg);color:var(--tx);font:16px/1.55 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.shell{min-height:100svh;display:flex;flex-direction:column;max-width:1240px;margin:0 auto;padding:clamp(16px,3vh,28px) clamp(16px,4vw,48px);gap:clamp(16px,3vh,28px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="shell">
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:38px;height:38px;border-radius:8px;background:var(--blue);display:grid;place-items:center;flex:none}
+.brand b{display:block;color:var(--ink);font-size:17px;font-weight:800;line-height:1.2}
+.brand span{font-size:13px;color:var(--mu)}
+.prog{display:flex;align-items:center;gap:14px}
+.cnt{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dots{display:flex;gap:6px}
+.dot{width:24px;height:6px;border-radius:3px;background:var(--line);transition:background .25s}
+.dot.now{background:var(--blue)}.dot.hit{background:var(--ok)}.dot.miss{background:var(--bad)}.dot.seen{background:var(--mu)}
+</style>
+<header class="top">
+  <div class="brand">
+    <div class="seal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 3 7.5h18L12 3Z"/><path d="M5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18"/></svg></div>
+    <div><b>Конституционные основы ФОИВ</b><span>Правоведение · интерактив · группа БИ-101</span></div>
+  </div>
+  <div class="prog"><span class="cnt" id="cnt">8 утверждений</span><div class="dots" id="dots"></div></div>
+</header>
+
+<style>
+main{flex:1;display:flex;flex-direction:column;justify-content:center}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(34px,5.6vw,64px);line-height:1.04;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}
+.intro h1 em{font-style:normal;color:var(--prop)}
+.lede{font-size:clamp(16px,1.6vw,18px);max-width:56ch;margin:0 0 24px}
+.authors{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:18px;border-top:1px solid var(--line)}
+.authors small{width:100%;color:var(--mu);font-size:13px}
+.authors b{color:var(--ink);font-size:16px}
+.authors .grp{color:var(--blue);font-weight:700}
+.rules{display:flex;flex-direction:column;gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.rule .ic{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800}
+.rule.c .ic{background:var(--blue)}.rule.p .ic{background:var(--prop)}.rule.v .ic{background:var(--navy)}
+.rule strong{display:block;color:var(--ink);font-size:17px}
+.rule.c strong{color:var(--blue)}.rule.p strong{color:var(--prop)}
+.rule span{font-size:14.5px;color:var(--mu)}
+.scale{font-size:14.5px;color:var(--mu);border:1px dashed var(--line);border-radius:14px;padding:13px 18px}
+.scale b{color:var(--ink)}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+</style>
+<main id="stage"></main>
+
+<style>
+.host{font-size:14px;color:var(--mu);margin:0 0 10px}.host b{color:var(--ink)}
+.topic{display:inline-block;background:var(--card2);color:var(--blue);font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px;margin:0 0 14px}
+.stmt{font-size:clamp(24px,3.8vw,46px);line-height:1.15;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:0 0 22px;max-width:24ch;text-wrap:balance}
+.tw{height:5px;background:var(--line);border-radius:3px;overflow:hidden;max-width:440px;margin:0 0 22px}
+.tm{height:100%;background:var(--blue);transform-origin:left}
+.tm.run{animation:drain 15s linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);max-width:900px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:4px;position:relative;min-height:44px;transition:border-color .2s,background .2s,opacity .2s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt .w{font-size:clamp(19px,2.3vw,27px);font-weight:800;letter-spacing:-.01em}
+.opt.c .w{color:var(--blue)}.opt.p .w{color:var(--prop)}
+.opt .h{font-size:13.5px;color:var(--mu)}
+.opt .vd{position:absolute;top:14px;right:16px;font-size:13px;font-weight:700;opacity:0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .w,.opt.ok .vd{color:var(--ok);opacity:1}
+.opt.no{background:var(--badbg);border-color:var(--bad)}.opt.no .w,.opt.no .vd{color:var(--bad);opacity:1}
+.opt.fd{opacity:.4}
+.ans{margin-top:20px;max-width:900px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 22px}
+.ans.hit{border-color:var(--ok)}.ans.miss{border-color:var(--bad)}
+.ans .t{font-weight:800;margin:0 0 6px;color:var(--blue)}
+.ans.hit .t{color:var(--ok)}.ans.miss .t{color:var(--bad)}
+.ans p{margin:0;max-width:72ch;font-size:clamp(15px,1.5vw,17px)}
+.ans .src{margin-top:8px;font-size:14px;color:var(--mu)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.fin h2{font-size:clamp(30px,4.6vw,52px);font-weight:800;color:var(--ink);line-height:1.06;margin:0 0 10px}
+.sc{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin:0 0 10px}
+.sc .big{font-size:clamp(44px,7vw,80px);font-weight:800;line-height:1;color:var(--ok);font-variant-numeric:tabular-nums}
+.sc .big.mid{color:var(--blue)}.sc .big.low{color:var(--bad)}
+.sc span{color:var(--mu);font-size:16px}
+.sub{color:var(--mu);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.row{display:flex;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px}
+.row.hit{border-color:var(--ok)}.row.miss{border-color:var(--bad)}
+.row .n{color:var(--mu);font-weight:700;font-variant-numeric:tabular-nums}
+.row .q{margin:0 0 3px;font-size:14.5px}
+.row .a{margin:0;font-weight:800;font-size:15px}
+.row.c .a{color:var(--blue)}.row.p .a{color:var(--prop)}
+.row>span:nth-child(2){flex:1}.row .mk{margin-left:auto;flex:none;font-size:13px;font-weight:700;white-space:nowrap}
+.row.hit .mk{color:var(--ok)}.row.miss .mk{color:var(--bad)}
+</style>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:clamp(16px,1.7vw,18px);padding:14px 34px;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn.gh{background:none;border:1.5px solid var(--line);color:var(--mu);font-weight:600;font-size:15px;padding:11px 22px}
+.btn.gh:hover{color:var(--ink);border-color:var(--ink)}
+.btn[hidden]{display:none}
+.kb{margin-left:auto;font-size:13.5px;color:var(--mu)}
+.kb kbd{border:1px solid var(--line);border-radius:5px;padding:1px 6px;font:inherit;color:var(--ink);background:var(--card)}
+@media(max-width:560px){.kb{display:none}.ctl{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-inline:-16px;padding-inline:16px;z-index:2}.ctl .btn{flex:1 1 auto}.ctl .btn.gh{flex:0 0 auto}.stmt{font-size:26px}.opt{padding:18px}.intro h1{font-size:38px}.top .dots{display:none}}
+</style>
+<div class="ctl">
+  <button class="btn" id="pri" type="button">Начать интерактив</button>
+  <button class="btn gh" id="bk" type="button" hidden>Назад</button>
+  <span class="kb">Можно отвечать и клавишами <kbd>1</kbd> / <kbd>2</kbd></span>
+</div>
+</div>
+
+<script>
+{
+const Q=[
+ {t:"«Государственная Дума утверждает кандидатуру Председателя Правительства»",a:"c",topic:"Формирование · этап 1",host:"Минасова Эвелина",
+  why:"Так с 2020 года: раньше Дума лишь давала согласие на назначение. Интересно, что Ибрагимов предлагает обратное — заменить «утверждение» на «согласование», потому что последнее слово всё равно за Президентом.",src:"Конституция РФ, ст. 111"},
+ {t:"«Президент осуществляет общее руководство Правительством»",a:"c",topic:"Руководство",host:"Минасова Эвелина",
+  why:"Это прямо записано в Конституции после поправок 2020 года. Именно поэтому автор называет нашу модель дуалистической: Правительство формирует Дума вместе с Президентом, а руководит им глава государства.",src:"Конституция РФ, ст. 110 ч. 1"},
+ {t:"«Совет Федерации голосует по кандидатуре силового министра тайно, нужны 2/3 голосов сенаторов»",a:"p",topic:"«Силовой» блок",host:"Юсупова Раяна",
+  why:"Сейчас консультации с Советом Федерации носят рекомендательный характер, и голосования нет. Тайное голосование с порогом в две трети — предложение Ибрагимова, чтобы консультации стали реальными.",src:"Ибрагимов О. А., дис., § 3.2"},
+ {t:"«Не позднее недели после назначения Председатель предлагает Президенту структуру ФОИВ»",a:"c",topic:"Формирование · этап 2",host:"Юсупова Раяна",
+  why:"Недельный срок закреплён в Конституции. А вот срока для внесения кандидатур министров нет — его автор как раз и предлагает установить (1–2 недели).",src:"Конституция РФ, ст. 112 ч. 1"},
+ {t:"«Программу деятельности Правительства утверждает Государственная Дума»",a:"p",topic:"Программа",host:"Юсупова Раяна",
+  why:"Сейчас программа кандидата не имеет нормативного статуса, а Основные направления Председатель утверждает сам. Ибрагимов предлагает сделать программу документом стратегического планирования, утверждаемым Думой.",src:"Ибрагимов О. А., дис., § 3.2"},
+ {t:"«Президент вправе отправить в отставку отдельного федерального министра»",a:"c",topic:"Отставка",host:"Побережная Анна",
+  why:"Такая возможность появилась в 2020 году. Автор отмечает: министр при этом отвечает только перед Президентом, а не перед парламентом.",src:"Конституция РФ, ст. 117 ч. 2"},
+ {t:"«При повторном вотуме недоверия Президент обязан отправить Правительство в отставку и не может распустить Думу»",a:"p",topic:"Вотум недоверия",host:"Побережная Анна",
+  why:"Сейчас при повторном вотуме в течение трёх месяцев Президент выбирает: отставка Правительства или роспуск Думы. Обязательная отставка без роспуска — модель Ибрагимова.",src:"ст. 117 ч. 3 Конституции; предложение автора, § 3.2"},
+ {t:"«Дума может выразить недоверие отдельному министру; при повторе в течение трёх месяцев он уходит в отставку»",a:"p",topic:"Ответственность министров",host:"Побережная Анна",
+  why:"Индивидуального вотума недоверия в Конституции нет. Автор предлагает добавить его новым пунктом статьи 117, ссылаясь на исследования Девана и Даудинга.",src:"Ибрагимов О. А., дис., § 3.2"}
+];
+const L={c:"Уже в Конституции",p:"Предлагает Ибрагимов"};
+const N=Q.length;
+const $=id=>document.getElementById(id);
+const stage=$("stage"),pri=$("pri"),bk=$("bk"),cnt=$("cnt"),dots=$("dots");
+let st={s:"intro",i:0,r:false,p:[]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const score=()=>st.p.filter((x,k)=>x&&x===Q[k].a).length;
+
+function rDots(){
+ dots.innerHTML=Q.map((q,k)=>{
+  let c="dot";const x=st.p[k];
+  const done=st.s==="end"||(st.s==="q"&&(k<st.i||(k===st.i&&st.r)));
+  if(done)c+=x===q.a?" hit":(x&&x!=="skip"?" miss":" seen");
+  if(st.s==="q"&&k===st.i&&!st.r)c+=" now";
+  return '<span class="'+c+'"></span>';}).join("");
+}
+function intro(){
+ return '<section class="intro"><div>'+
+ '<h1>Конституция или <em>Ибрагимов</em>?</h1>'+
+ '<p class="lede">Восемь утверждений о том, как формируется, работает и уходит в отставку Правительство. Нажимайте на вариант прямо на телефоне: это уже действующая норма Конституции РФ или пока только предложение автора диссертации? Сразу увидите, верно или нет, а в конце — свой результат.</p>'+
+ '<div class="authors"><small>Работу выполнили</small><b>Минасова Эвелина</b><b>Юсупова Раяна</b><b>Побережная Анна</b><span class="grp">группа БИ-101</span></div></div>'+
+ '<div class="rules">'+
+ '<div class="rule c"><div class="ic">1</div><div><strong>Уже в Конституции</strong><span>Норма действует сейчас, в редакции 2020 года</span></div></div>'+
+ '<div class="rule p"><div class="ic">2</div><div><strong>Предлагает Ибрагимов</strong><span>Изменение из § 3.2 диссертации, которого пока нет в праве</span></div></div>'+
+ '<div class="rule v"><div class="ic">↑</div><div><strong>Отвечайте сами</strong><span>Нажмите на кнопку с ответом — правильный вариант подсветится зелёным, а ниже появится объяснение</span></div></div>'+
+ '<div class="scale">Шкала: <b>7–8</b> верных — вы готовы в Конституционный Суд, <b>5–6</b> — уверенная четвёрка, <b>0–4</b> — не страшно, мы для этого и выступали.</div>'+
+ '</div></section>';
+}
+function quest(){
+ const q=Q[st.i],r=st.r,x=st.p[st.i];
+ const cls=k=>"opt "+k+(!r?"":q.a===k?" ok":x===k?" no":" fd");
+ const vd=k=>!r?"":q.a===k?"Верно":x===k?"Неверно":"";
+ const hit=r&&x===q.a,miss=r&&x&&x!=="skip"&&x!==q.a;
+ const b=(k,h)=>'<button type="button" class="'+cls(k)+'" data-k="'+k+'"'+(r?" disabled":"")+'><span class="vd">'+vd(k)+'</span><span class="w">'+L[k]+'</span><span class="h">'+h+'</span></button>';
+ return '<section><span class="topic">'+esc(q.topic)+'</span>'+
+ '<h2 class="stmt">'+esc(q.t)+'</h2>'+
+ (r?"":'<p class="host">Выберите ответ</p>')+
+ '<div class="opts">'+b("c","действующая норма")+b("p","предложение из § 3.2")+'</div>'+
+ (r?'<div class="ans'+(hit?" hit":miss?" miss":"")+'"><p class="t">'+(hit?"Верно — ":miss?"Неверно. Правильный ответ — ":"Правильный ответ — ")+L[q.a]+'</p><p>'+esc(q.why)+'</p><p class="src">'+esc(q.src)+'</p></div>':"")+
+ '</section>';
+}
+function fin(){
+ const n=score(),lv=n>=7?"":n>=5?" mid":" low";
+ const vt=n>=7?"Блестяще — вы готовы в Конституционный Суд.":n>=5?"Уверенная четвёрка: главное вы уловили.":"Не страшно — мы для этого и выступали.";
+ const rows=Q.map((q,k)=>{const x=st.p[k],h=x===q.a,m=x&&x!=="skip"&&!h;
+  return '<div class="row '+q.a+(h?" hit":m?" miss":"")+'"><span class="n">'+(k+1)+'</span><span><p class="q">'+esc(q.t)+'</p><p class="a">'+L[q.a]+'</p></span><span class="mk">'+(h?"верно":m?"мимо":"—")+'</span></div>';}).join("");
+ return '<section class="fin"><h2>Ваш результат</h2><div class="sc"><span class="big'+lv+'">'+n+' / '+N+'</span><span>'+vt+'</span></div>'+
+ '<p class="sub">Четыре утверждения — действующие нормы Конституции, четыре — предложения О. А. Ибрагимова. Покажите экран с результатом выступающим!</p><div class="grid">'+rows+'</div></section>';
+}
+function render(){
+ if(st.s==="intro"){stage.innerHTML=intro();cnt.textContent=N+" утверждений";pri.textContent="Начать интерактив";bk.hidden=true}
+ else if(st.s==="q"){stage.innerHTML=quest();stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.k)));
+  cnt.textContent="Утверждение "+(st.i+1)+" / "+N;pri.textContent=st.r?(st.i===N-1?"К итогам":"Следующий вопрос"):"Пропустить";bk.hidden=false}
+ else{stage.innerHTML=fin();cnt.textContent="Результат "+score()+" / "+N;pri.textContent="Пройти заново";bk.hidden=false}
+ rDots();
+}
+function pick(k){if(st.s!=="q"||st.r)return;st.p[st.i]=k;st.r=true;render();const a=stage.querySelector('.ans');if(a&&a.getBoundingClientRect().bottom>innerHeight)a.scrollIntoView({behavior:'smooth',block:'end'})}
+function next(){
+ if(st.s==="intro")st={s:"q",i:0,r:false,p:[]};
+ else if(st.s==="q"){if(!st.r){if(!st.p[st.i])st.p[st.i]="skip";st.r=true}else if(st.i<N-1){st.i++;st.r=false}else st={s:"end",i:N-1,r:true,p:st.p}}
+ else st={s:"intro",i:0,r:false,p:[]};
+ render();
+}
+function prev(){
+ if(st.s==="end")st={s:"q",i:N-1,r:true,p:st.p};
+ else if(st.s==="q"){if(st.r){st.r=false;st.p[st.i]=undefined}else if(st.i>0){st.i--;st.r=true}else st={s:"intro",i:0,r:false,p:[]}}
+ render();
+}
+pri.addEventListener("click",()=>{next();scrollTo({top:0,behavior:'smooth'})});bk.addEventListener("click",prev);
+document.addEventListener("keydown",e=>{
+ if(st.s==="q"&&!st.r&&(e.key==="1"||e.key==="2")){e.preventDefault();pick(e.key==="1"?"c":"p");return}
+ if(e.code==="Space"||e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();next()}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();prev()}
+});
+render();
+}
+</script>
+</body></html>
